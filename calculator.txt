@@ -1,0 +1,36 @@
+DOCUMENTATION
+
+so when we got to the javascript part
+I had 3 options:
+1.We create two variables ,one for display and one for calculation because ,our calculate function 
+    is built to perform using a string.When we input our calculate function must learn to differentitae the 
+    operands from the operations and the oonly difference between the wto is that we can have the operands 
+    as numbers and the operations as string
+        so we use
+            let currentInput = "";   // math-friendly string, feeds into calculate()
+            let displayText = "";      // human-friendly string, shown on screen
+
+2.We just use one variable,,,Here, the button's id is "add",
+    but what actually gets stored is "+" — a different word than the id. Only one variable to manage,
+    which is simpler in that sense
+
+3.We just use one variable and then create a function that changes the dispaly to user friendly way.
+    The function converts the operands from string to + - the symbols.
+
+
+So i opted for option 1,coz i'm doing this project with no skills in javascript so the two variables
+are the most beginner friendly
+Now,trouble,after the numbers are entered and we already know how to separate the operators form the operands
+    we have to separate them again during calculation coz javascript takes a sequence of events in as a string and not an 
+    array and our calculate function operates using an array so we have to separate the string and kknow where to put the
+    commas and what not
+
+in the erase part i wanted to use the push and pop narrative but thats impossible coz that is a string sooo...
+    we use slice
+        currentInput = currentInput.slice(0, -1);
+        displayText = displayText.slice(0, -1)
+    but slice leaves room for mistakes coz it doesnt erase the commas in between
+
+    so i opted for pop();we convert it to array then pop but then it had a loophole it deleted the whole last entry if i 
+    entried 69 and i wanted to delete just 9 i couldnt so i had to separate them again and ask the pop to see them individually 
+    wwhich meant i had to alsodifferentiate with ooperators,,a whole lot🤦‍♀️🤦‍♀️

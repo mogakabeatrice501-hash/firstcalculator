@@ -1,0 +1,133 @@
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+}
+
+.navbar {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+}
+
+.navbar a {
+    color: #f5c6d6;
+    text-decoration: none;
+}
+
+/* linear-gradient -responsible for the glow light when pressed*/
+.maindiv{
+    display:flex;
+    flex-direction:column;
+    width:320px;
+    padding: 15px;
+    padding:15px;
+    border-radius:16px;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    background: linear-gradient(145deg, #1c0f2e, #0d0616);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6),
+                0 0 40px rgba(147, 51, 234, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+                /* inset fakes a thin light reflection on the top edge
+                box shadow gives the neon like radiance*/
+}
+
+.display{
+  width: 100%;
+  margin-bottom: 15px;
+
+}
+
+.display input{
+  width:100%;    
+  height: 120px;
+  font-size: 2.5rem;
+  text-align: right;        
+  padding: 10px 15px;
+  box-sizing: border-box;
+  outline: none;
+  border-radius:10px;
+  border: 1px solid rgba(168, 85, 247, 0.5);
+  background: linear-gradient(180deg, #120a1f, #060309);
+  color: #e9d5ff;
+  box-shadow:inset 0 2px 6px rgba(0, 0, 0, 0.6),
+             0 0 12px rgba(147, 51, 234, 0.15);
+
+}
+
+.display input:focus{
+    border-color: #c084fc;
+    box-shadow: 
+        inset 0 2px 6px rgba(0, 0, 0, 0.6),
+        0 0 16px rgba(192, 132, 252, 0.6);
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns: repeat(4,1fr);
+    gap:10px;
+}
+
+button{
+    padding:20px;
+    font-size:22px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    color: #e9d5ff;
+    background: linear-gradient(145deg, #3b1e6b, #1e0e3a);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08),
+                inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+    transition: all 0.15s  ease;
+
+}
+button:hover{
+    background: linear-gradient(145deg, #4c2a86, #29104d);
+    box-shadow: 0 4px 14px rgba(147, 51, 234, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+    transform: translateY(-1px);
+    /*transform..-is for the press effect like buttons lift on hover 
+    and sink on click*/
+
+}
+#clear, #erase, #divide, #multiply, #subtract, #add, #brackets{
+    background: linear-gradient(145deg, #2a1445, #14071f);
+    color: #d8b4fe;
+    box-shadow: 
+        0 4px 10px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+#clear:hover, #erase:hover, #divide:hover, #multiply:hover, #subtract:hover, #add:hover, #brackets:hover{
+    background: linear-gradient(145deg, #9d4ff5, #6d2ac2);
+    box-shadow: 
+        0 4px 16px rgba(157, 79, 245, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+}
+
+#equals{
+    background: linear-gradient(145deg, #c084fc, #8b2fe0);
+    color: #fff;
+    box-shadow: 
+        0 4px 16px rgba(192, 132, 252, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+    
+}
+
+#equals:hover{
+    background: linear-gradient(145deg, #d4a5ff, #a044f5);
+    box-shadow: 
+        0 6px 20px rgba(192, 132, 252, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
