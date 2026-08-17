@@ -22,6 +22,12 @@ nav {
     text-decoration: none;
 }
 
+#display {
+    /*8vw is 8% of viewpoint width*/
+    font-size: clamp(20px, 8vw, 32px);
+    transition: font-size 0.2s ease;
+}
+
 /* linear-gradient -responsible for the glow light when pressed*/
 .maindiv{
     display:flex;

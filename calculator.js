@@ -24,6 +24,16 @@ for(let i=1; i<sequence.length; i+=2){
 }
 return total;}
 
+function adjustFontSize() {
+    let length = displayText.length;
+    
+    if (length > 15) {
+        display.style.fontSize = "16px";
+    } else if (length > 10) {
+        display.style.fontSize = "24px";
+    }
+}
+
 let currentInput="";
 let displayText="";
 
@@ -68,8 +78,25 @@ function handleButtonClick(id){
 
     else if (id === "clear"){
         currentInput = " ";
-        displayText = " ";
+        displayText = "0";
     }
+    else if (id === "decimal") {
+    let lastCommaIndex = currentInput.lastIndexOf(","); // seraches string for the last occurence of a comma
+    //here we get the last number being typed
+    let currentNumber = currentInput.slice(lastCommaIndex + 1);
+
+    if (currentNumber.includes(".")) {
+        return; // already has a decimal point, ignore this click
+    }
+    if (currentNumber === "") {
+        currentInput += "0.";
+        displayText += "0.";
+    } else {
+        currentInput += ".";
+        displayText += ".";
+    }
+    }
+
     else if (id === "equals"){
         let tokens = currentInput.split(",").filter(Boolean).map(function(part){
             let ops =["add" , "subtract" , "multiply" , "divide"];
@@ -87,5 +114,6 @@ function handleButtonClick(id){
     }
 
     display.value = displayText || "0";
+    adjustFontSize();
     
 }
